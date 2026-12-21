@@ -113,13 +113,15 @@ function countUp(element) {
   requestAnimationFrame(frame);
 }
 
-// Keep every job in a browser printout, even when its details were collapsed.
-let collapsedJobs = [];
+// Include jobs and training in print, then restore the reader's expanded sections.
+let collapsedSections = [];
 window.addEventListener('beforeprint', () => {
-  if (!collapsedJobs.length) collapsedJobs = [...document.querySelectorAll('.timeline details:not([open])')];
-  collapsedJobs.forEach(job => { job.open = true; });
+  if (collapsedSections.length) return;
+  collapsedSections = [...document.querySelectorAll(':is(.timeline, .development) details:not([open])')];
+  collapsedSections.forEach(section => { section.open = true; });
   preview.close();
 });
 window.addEventListener('afterprint', () => {
-  collapsedJobs.forEach(job => { job.open = false; });
+  collapsedSections.forEach(section => { section.open = false; });
+  collapsedSections = [];
 });

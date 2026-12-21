@@ -4,7 +4,7 @@
 body, h1, h2, h3, p, dl, dd, ul { margin: 0; }
 header, .skip, .availability, .role, .stats, .hero-art, .hero-actions, .icon, .kicker,
 .preview, dialog, img, #contact, footer, .credential-dates, .verify, .badge-info, .badge-history, .credly-heading a span,
-.project .button span { display: none; }
+.project .button span, .development summary { display: none; }
 
 h1 { font-size: 22pt; letter-spacing: -.5pt; line-height: 1.12; }
 .print-role { font-size: 12pt; color: #164bab; font-weight: bold; margin: 2pt 0 3pt; }
@@ -22,7 +22,8 @@ h2 {
 }
 h3, .job { font-weight: bold; font-size: 10.5pt; }
 article, details, .skills-grid div { break-inside: avoid; }
-.project article + article, details + details { margin-top: 5pt; }
+.development details::details-content { content-visibility: visible; }
+.project article + article, .timeline details + details { margin-top: 5pt; }
 .project .button, .codex-list a { display: inline-block; }
 .project .button::after { content: " (" attr(href) ")"; }
 .project small { margin-left: 6pt; color: #445572; }

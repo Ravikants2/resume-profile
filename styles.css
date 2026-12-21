@@ -318,6 +318,52 @@ details[open] .icon { transform: rotate(180deg); }
 .badge-info strong { font-size: .94rem; font-weight: 750; line-height: 1.4; text-wrap: pretty; }
 .badge-issuer, .badge-meta { color: var(--text); font-size: .78rem; font-variant-numeric: tabular-nums; }
 .badge-issuer { color: var(--teal); font-weight: 750; }
+.development {
+  margin-top: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.development details + details { border-top: 1px solid var(--line); }
+.development summary {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 17px 20px;
+  border-radius: 13px;
+  line-height: 1.45;
+}
+.development summary:hover, .development details[open] summary { background: var(--wash); }
+.development summary:hover strong { color: var(--blue); }
+.topic-icon {
+  grid-row: 1 / 3;
+  color: var(--blue);
+  background: var(--soft);
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 12px;
+}
+.development details:nth-child(2) .topic-icon { color: var(--teal); background: var(--mint); }
+.development summary strong { font-weight: 800; letter-spacing: -.015em; }
+.topic-skills { grid-area: 2 / 2; font-size: .88rem; color: var(--text); text-wrap: pretty; }
+.topic-toggle {
+  grid-area: 1 / 3 / 3;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: .85rem;
+  font-weight: 750;
+  color: var(--blue);
+}
+.development .cert-list {
+  margin: 0;
+  padding: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+.development li + li { border-left: 1px solid var(--line); }
+.development .cert-list a { grid-template-columns: 60px minmax(0, 1fr); padding: 10px 14px; border: 0; border-radius: 9px; }
+.development .cert-list a:hover { background: var(--wash); box-shadow: none; }
 .badge-history { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--text); }
 .badge-history summary { display: list-item; list-style: revert; font-size: .92rem; font-weight: 650; }
 .badge-history summary::-webkit-details-marker { display: inline; }
@@ -356,6 +402,9 @@ footer a { font-weight: 700; }
   .codex-list a { flex-direction: column; align-items: start; gap: 12px; }
 }
 @media (max-width: 960px) {
+  .development .cert-list { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .development li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .development .cert-list a { padding: 12px 4px; }
   :root { --header: 68px; }
   .theme { margin-left: auto; }
   .menu { display: grid; }
@@ -389,6 +438,12 @@ footer a { font-weight: 700; }
   .skills-grid div { grid-template-columns: 32% 1fr; }
 }
 @media (max-width: 760px) {
+  .development summary { gap: 6px 10px; padding: 15px; }
+  .development summary strong { font-size: .95rem; }
+  .topic-icon { width: 34px; height: 34px; padding: 7px; border-radius: 9px; grid-row: 1; }
+  .topic-toggle { grid-row: 1; gap: 4px; font-size: .77rem; }
+  .topic-skills { grid-column: 1 / -1; font-size: .83rem; }
+  .development .cert-list { padding: 9px; }
   .wrap { width: 90%; }
   .hero-body { grid-template-columns: 1fr; gap: 28px; text-align: center; padding: 40px 0 30px; }
   h1 { font-size: clamp(2.1rem,10.5vw,3.8rem); margin-block: 12px 6px; }
@@ -440,6 +495,9 @@ footer a { font-weight: 700; }
   .hero-actions a { padding-inline: 12px; font-size: .79rem; gap: 6px; }
   .hero-actions .icon { width: 16px; }
   .stats dt { font-size: .67rem; }
+}
+@media (max-width: 380px) {
+  .topic-toggle { font-size: 0; gap: 0; }
 }
 @media (max-width: 355px) {
   .codex-list img { width: 62px; }
