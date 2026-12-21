@@ -261,6 +261,7 @@ details[open] .icon { transform: rotate(180deg); }
 .timeline li::marker { color: var(--blue); }
 #credentials h3 { margin-top: 30px; font-size: 1.13rem; }
 .codex-list, .cert-list { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.codex-list { grid-auto-rows: 1fr; }
 .codex-list a {
   height: 100%;
   display: flex;
@@ -273,9 +274,25 @@ details[open] .icon { transform: rotate(180deg); }
 }
 .codex-list a:hover, .codex-list a:focus-visible { border-color: var(--blue); box-shadow: var(--shadow); }
 .codex-list img { width: clamp(76px, 7vw, 94px); height: auto; flex: none; border-radius: 12px; }
-.codex-list strong { display: block; font-weight: 800; line-height: 1.4; }
+/* Let the title absorb any extra height so dates and links share a baseline. */
+.codex-list a > span {
+  flex: 1;
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 6px;
+}
+.codex-list strong { max-width: 13em; text-wrap: balance; font-weight: 800; line-height: 1.4; }
 .completion { font-size: .88em; font-weight: 600; color: var(--text); }
-.credential-dates { display: block; color: var(--text); font-size: .78rem; margin-block: 5px; }
+.credential-dates {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 10px;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.credential-dates br { display: none; }
 .credential-dates time { white-space: nowrap; }
 .verify { font-size: .85rem; font-weight: 750; color: var(--blue); }
 .codex-list a:hover .verify, .stats a:hover { text-decoration: underline; text-underline-offset: .22em; }
@@ -402,6 +419,7 @@ footer a { font-weight: 700; }
   .stats dt { font-size: .67rem; }
 }
 @media (max-width: 355px) {
+  .codex-list img { width: 62px; }
   .brand { font-size: .8rem; gap: 4px; }
   .brand img { width: 26px; height: 26px; }
   .theme, .menu { width: 32px; }
