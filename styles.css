@@ -296,11 +296,33 @@ details[open] .icon { transform: rotate(180deg); }
 .credential-dates time { white-space: nowrap; }
 .verify { font-size: .85rem; font-weight: 750; color: var(--blue); }
 .codex-list a:hover .verify, .stats a:hover { text-decoration: underline; text-underline-offset: .22em; }
-.cert-list li {
-  display: flex; gap: 15px; align-items: center; font-size: .95rem; font-weight: 700; line-height: 1.5;
-  border: 1px solid var(--line); border-radius: 13px; padding: 17px; background: var(--panel);
+.print-label, .print-badge { display: none; }
+.credly-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+.credly-heading a, .badge-history a { color: var(--blue); font-size: .9rem; font-weight: 700; }
+.credly-heading a:hover, .badge-history a:hover, .cert-list a:hover .verify { text-decoration: underline; text-underline-offset: .22em; }
+.cert-list { grid-auto-rows: 1fr; }
+.github-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cert-list a {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 14px;
+  height: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 16px;
 }
-.cert-list img { width: 48px; height: 48px; flex: none; padding: 5px; background: white; border-radius: 10px; }
+.cert-list a:is(:hover, :focus-visible) { border-color: var(--blue); box-shadow: var(--shadow); }
+.cert-list img { align-self: center; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.badge-info { display: grid; grid-template-rows: auto 1fr auto auto; gap: 4px; }
+.badge-info strong { font-size: .94rem; font-weight: 750; line-height: 1.4; text-wrap: pretty; }
+.badge-issuer, .badge-meta { color: var(--text); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.badge-issuer { color: var(--teal); font-weight: 750; }
+.badge-history { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--text); }
+.badge-history summary { display: list-item; list-style: revert; font-size: .92rem; font-weight: 650; }
+.badge-history summary::-webkit-details-marker { display: inline; }
+.badge-history ul { list-style: none; padding: 0; margin-top: 10px; }
+.badge-history li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; padding-block: 6px; font-size: .85rem; }
 .training { color: var(--text); margin-top: 22px; }
 .training strong { margin-right: 12px; color: var(--ink); }
 .copy p { color: var(--text); line-height: 1.78; }
@@ -385,6 +407,7 @@ footer a { font-weight: 700; }
   .timeline details { padding-left: 19px; }
   .job { font-size: 1.17rem; }
   .cert-list, .codex-list { grid-template-columns: 1fr; gap: 10px; }
+  .cert-list a { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; padding: 13px; }
   .codex-list a { flex-direction: row; align-items: center; padding: 13px; }
   .codex-list strong { font-size: .94rem; }
   .credential-dates { font-size: .76rem; }
@@ -420,6 +443,7 @@ footer a { font-weight: 700; }
 }
 @media (max-width: 355px) {
   .codex-list img { width: 62px; }
+  .cert-list a { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
   .brand { font-size: .8rem; gap: 4px; }
   .brand img { width: 26px; height: 26px; }
   .theme, .menu { width: 32px; }
