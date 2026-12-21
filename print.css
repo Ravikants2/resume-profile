@@ -1,0 +1,47 @@
+@page { size: A4; margin: 12mm 15mm; }
+:root { font: 10pt/1.31 Arial, sans-serif; background: white; color: #192520; }
+header, .skip, .availability, .hero-card, .hero-actions, .kicker, #about, .contact h2, .contact p, footer.wrap { display: none; }
+main { display: flex; flex-direction: column; }
+.wrap, .split, .section, .hero, .contact, .skills-grid, .project {
+  display: block;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none !important;
+  background: white;
+  color: inherit;
+  text-align: left;
+}
+.hero { order: -2; }
+.hero-copy { text-align: left; }
+.contact { order: -1; margin-top: 4pt; }
+.contact div { display: flex; justify-content: flex-start; gap: 16pt; }
+.contact a, .copy, .intro, .degrees dt, .training, .skills-grid dt, .project .copy { font: inherit; color: inherit; }
+h1 { font-size: 23pt; letter-spacing: -.7pt; margin: 0 0 3pt; }
+.role { font-size: 12pt; font-weight: bold; }
+.intro { max-width: none; margin: 4pt 0 0; }
+h2 { font-size: 12pt; color: #184734; letter-spacing: 0; margin: 10pt 0 4pt; padding-bottom: 2pt; border-bottom: .6pt solid #8ca89a; }
+h3 { font-size: 10.5pt; letter-spacing: 0; margin: 0 0 3pt; }
+h3 span { display: inline; font-size: 10pt; }
+h3 span::before { content: " / "; }
+.timeline article { margin: 0 0 6pt; padding: 0; border: none; break-inside: avoid; }
+.timeline article:last-child { margin-bottom: 0; }
+.timeline article::before, .project .button span { display: none; }
+.date { float: right; font-size: 9pt; color: var(--muted); }
+ul { color: inherit; padding-left: 14pt; }
+li + li { margin-top: 1pt; }
+.project h3 { font-size: 10.5pt; color: inherit; }
+.project article + article { border: 0; margin-top: 5pt; padding: 0; }
+.project .button, .site-url { display: inline-block; padding: 0; margin: 0; font-size: 9pt; color: #184734; background: none; text-decoration: underline; }
+.site-url { display: block; }
+.project .button::after { content: "  (" attr(href) ")"; font-weight: normal; }
+.project small { display: inline; margin-left: 6pt; font-size: 9pt; }
+.skills-grid div { padding: 0; border: none; margin-bottom: 1pt; }
+.skills-grid dt, .skills-grid dd, .training strong { display: inline; font-size: inherit; color: inherit; }
+.skills-grid dt, .training strong { font-weight: bold; margin-right: 4pt; }
+.cert-list { columns: 2; column-gap: 18pt; font-size: 9.5pt; }
+.cert-list li { break-inside: avoid; }
+.training { border: none; padding: 0; margin: 4pt 0 0; }
+.degrees div { display: flex; }
+.degrees div + div { margin-top: 1pt; }
